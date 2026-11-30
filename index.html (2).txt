@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>!DOCTYPE html</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #0d0f13;
+    color: #e8eaed;
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  header {
+    background: #14181f;
+    padding: 30px 20px;
+    text-align: center;
+    border-bottom: 2px solid #2ecc71;
+  }
+  header h1 { font-size: 2rem; color: #2ecc71; letter-spacing: 1px; }
+  header p { color: #9aa4b2; margin-top: 5px; font-size: 0.9rem; }
+  
+  .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+  
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: #11151b;
+    border-bottom: 1px solid #262d38;
+    padding: 10px;
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  }
+  nav a {
+    color: #9aa4b2; text-decoration: none;
+    padding: 5px 10px; font-size: 0.9rem; border-radius: 4px;
+  }
+  nav a:hover { background: #1a1f28; color: #2ecc71; }
+
+  section { margin: 40px 0; }
+  h2 {
+    font-size: 1.3rem; color: #2ecc71;
+    border-left: 4px solid #2ecc71; padding-left: 10px; margin-bottom: 15px;
+  }
+
+  /* Карточки правил */
+  .rule-card {
+    background: #14181f; border: 1px solid #262d38;
+    border-radius: 6px; padding: 15px; margin-bottom: 10px;
+  }
+  .rule-card .title { font-weight: bold; color: #fff; margin-bottom: 5px; }
+  .rule-card .example { color: #9aa4b2; font-size: 0.9rem; margin-bottom: 5px; }
+  .rule-card .penalty { color: #e74c3c; font-weight: bold; font-size: 0.9rem; }
+
+  /* Таблица */
+  .table-wrap { overflow-x: auto; border: 1px solid #262d38; border-radius: 6px; }
+  table { width: 100%; border-collapse: collapse; background: #14181f; font-size: 0.9rem; }
+  th, td { padding: 12px; text-align: left; border-bottom: 1px solid #262d38; }
+  th { background: #1a1f28; color: #2ecc71; }
+  tr:hover { background: #1a1f28; }
+  
+  /* Подсветка наказаний */
+  .warn { color: #f1c40f; font-weight: bold; }
+  .mute { color: #3498db; font-weight: bold; }
+  .kick { color: #e67e22; font-weight: bold; }
+  .ban { color: #e74c3c; font-weight: bold; }
+  .perm { color: #b06fd8; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>!DOCTYPE html</h1>
+  <p>Правила проекта Заречный RP — Версии 1.1 до 7.0</p>
+</header>
+
+<nav>
+  <a href="#s1">1. Общие</a>
+  <a href="#s2">2. Чат</a>
+  <a href="#s3">3. РП</a>
+  <a href="#s4">4. Криминал</a>
+  <a href="#s5">5. Госструктуры</a>
+  <a href="#s6">6. Варны</a>
+  <a href="#s7">7. Администрация</a>
+  <a href="#table">Таблица</a>
+</nav>
+
+<div class="container">
+
+  <!-- РАЗДЕЛ 1 -->
+  <section id="s1">
+    <h2>1. Общие правила</h2>
+    <div class="rule-card">
+      <div class="title">1.1 — ДМ (Deathmatch)</div>
+      <div class="example">Пример: Убийство 1 человека без РП причины.</div>
+      <div class="penalty">Наказание: warn / kick / ban 1-5d</div>
+    </div>
+    <div class="rule-card">
+      <div class="title">1.2 — РК (Revenge Kill)</div>
+      <div class="example">Пример: Месть после возрождения.</div>
+      <div class="penalty">Наказание: warn / ban 1-3d</div>
+    </div>
+    <div class="rule-card">
+      <div class="title">1.3 — МГ (MetaGaming)</div>
+      <div class="example">Пример: Использование информации из Discord в игре.</div>
+      <div class="penalty">Наказание: mute 30-60m / warn</div>
+    </div>
+    <div class="rule-card">
+      <div class="title">1.4 — ПГ (PowerGaming)</div>
+      <div class="example">Пример: Навязывание действий, невозможных в жизни.</div>
+      <div class="penalty">Наказание: warn / kick / ban 1d</div>
+    </div>
+    <div class="rule-card">
+      <div class="title">1.5 — СК (Spawn Kill)</div>
+      <div class="example">Пример: Убийство на точке появления.</div>
+      <div class="penalty">Наказание: warn / ban 1-3d</div>
+    </div>
+    <div class="rule-card">
+      <div class="title">1.6 — ТК (Team Kill)</div>
+      <div class="example">Пример: Убийство союзника по фракции.</div>
+      <div class="penalty">Наказание: warn / ban 1-5d</div>
+    </div>
+    <div class="rule-card">
+      <div class="title">1.7 — Читы</div>
+      <div class="example">Пример: Использование стороннего ПО.</div>
+      <div class="penalty">Наказание: perm ban</div>
+    </div>
+  </section>
+
+  <!-- РАЗДЕЛ 2 -->
+  <section id="s2">
+    <h2>2. Чат и голос</h2>
+    <div class="rule-card">
+      <div class="title">2.1 — Оскорбление игрока</div>
+      <div class="example">Пример: Мат в общий чат.</div>
+      <div class="penalty">Наказание: mute 30-120m</div>
+    </div>
+    <div class="rule-card">
+      <div class="title">2.2 — Оскорбление администрации</div>
+      <div class="example">Пример: Оскорбление админа.</div>
+      <div class="penalty">Наказание: mute 24h / ban 1-3d</div>
+    </div>
+    <div class="rule-card">
+      <div class="title">2.3 — Флуд / спам</div>
+      <div class="example">Пример: Повторяющиеся сообщения.</div>
+      <div class="penalty">Наказание: mute 15-60m</div>
+    </div>
+    <div class="rule-card">
+      <div class="title">2.4 — Реклама</div>
+      <div class="example">Пример: Упоминание другого сервера.</div>
+      <div class="penalty">Наказание: ban 7-30d</div>
+    </div>
+  </section>
+
+  <!-- РАЗДЕЛ 3 -->
+  <section id="s3">
+    <h2>3. РП-процесс</h2>
+    <div class="rule-card">
+      <div class="title">3.1 — NonRP поведение</div>
+      <div class="example">Пример: Действия вне роли.</div>
+      <div class="penalty">Наказание: warn / ban 1d</div>
+    </div>
+    <div class="rule-card">
+      <div class="title">3.2 — Отказ от РП</div>
+      <div class="example">Пример: Игнорирование отыгровок.</div>
+      <div class="penalty">Наказание: warn / kick</div>
+    </div>
+    <div class="rule-card">
+      <div class="title">3.3 — Обман админа</div>
+      <div class="example">Пример: Ложный репорт.</div>
+      <div class="penalty">Наказание: ban 3-7d</div>
+    </div>
+  </section>
+
+  <!-- РАЗДЕЛ 4 -->
+  <section id="s4">
+    <h2>4. Криминал</h2>
+    <div class="rule-card">
+      <div class="title">4.1 — NonRP ограбление</div>
+      <div class="example">Пример: Ограбление без отыгровки.</div>
+      <div class="penalty">Наказание: warn / ban 1d</div>
+    </div>
+    <div class="rule-card">
+      <div class="title">4.2 — Убийство заложника</div>
+      <div class="example">Пример: Без РП причины.</div>
+      <div class="penalty">Наказание: ban 3-7d</div>
+    </div>
+    <div class="rule-card">
+      <div class="title">4.3 — Массовый ДМ</div>
+      <div class="example">Пример: 3+ убийств без причины.</div>
+      <div class="penalty">Наказание: ban 5-10d</div>
+    </div>
+  </section>
+
+  <!-- РАЗДЕЛ 5 -->
+  <section id="s5">
+    <h2>5. Госструктуры</h2>
+    <div class="rule-card">
+      <div class="title">5.1 — NonRP в госструктуре</div>
+      <div class="example">Пример: Нарушение поведения сотрудником.</div>
+      <div class="penalty">Наказание: warn / ban 1d</div>
+    </div>
+    <div class="rule-card">
+      <div class="title">5.2 — Коррупция</div>
+      <div class="example">Пример: Взятки без отыгровки.</div>
+      <div class="penalty">Наказание: warn / ban 3-7d</div>
+    </div>
+  </section>
+
+  <!-- РАЗДЕЛ 6 -->
+  <section id="s6">
+    <h2>6. Варны</h2>
+    <div class="rule-card">
+      <div class="title">6.1 — 1 варн</div>
+      <div class="example">Пример: Легкое нарушение.</div>
+      <div class="penalty">Наказание: warn (30d)</div>
+    </div>
+    <div class="rule-card">
+      <div class="title">6.2 — 2 варна</div>
+      <div class="example">Пример: Повторное нарушение.</div>
+      <div class="penalty">Наказание: mute 24h</div>
+    </div>
+    <div class="rule-card">
+      <div class="title">6.3 — 3 варна</div>
+      <div class="example">Пример: Третье нарушение.</div>
+      <div class="penalty">Наказание: ban 7d</div>
+    </div>
+  </section>
+
+  <!-- РАЗДЕЛ 7 -->
+  <section id="s7">
+    <h2>7. Администрация</h2>
+    <div class="rule-card">
+      <div class="title">7.1 — Злоупотребление полномочиями</div>
+      <div class="example">Пример: Наказание без причины.</div>
+      <div class="penalty">Наказание: снятие / ban 7d</div>
+    </div>
+    <div class="rule-card">
+      <div class="title">7.2 — NonRP админа</div>
+      <div class="example">Пример: Вмешательство в РП.</div>
+      <div class="penalty">Наказание: warn / снятие</div>
+    </div>
+  </section>
+
+  <!-- ТАБЛИЦА -->
+  <section id="table">
+    <h2>Таблица наказаний</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Пункт</th>
+            <th>Нарушение и Пример</th>
+            <th>Наказание</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1.1</td><td>ДМ (Убийство 1 человека без РП причины)</td><td><span class="warn">warn</span> / <span class="kick">kick</span> / <span class="ban">ban 1-5d</span></td></tr>
+          <tr><td>1.2</td><td>РК (Месть после возрождения)</td><td><span class="warn">warn</span> / <span class="ban">ban 1-3d</span></td></tr>
+          <tr><td>1.3</td><td>МГ (Инфа из Discord в игре)</td><td><span class="mute">mute 30-60m</span> / <span class="warn">warn</span></td></tr>
+          <tr><td>1.4</td><td>ПГ (Навязывание действий)</td><td><span class="warn">warn</span> / <span class="kick">kick</span> / <span class="ban">ban 1d</span></td></tr>
+          <tr><td>1.5</td><td>СК (Убийство на спавне)</td><td><span class="warn">warn</span> / <span class="ban">ban 1-3d</span></td></tr>
+          <tr><td>1.6</td><td>ТК (Убийство союзника)</td><td><span class="warn">warn</span> / <span class="ban">ban 1-5d</span></td></tr>
+          <tr><td>1.7</td><td>Читы (Стороннее ПО)</td><td><span class="perm">perm ban</span></td></tr>
+          <tr><td>1.8</td><td>Баг-юзерство (Баг-телепорт, баг-деньги)</td><td><span class="warn">warn</span> / <span class="ban">ban 1-5d</span></td></tr>
+          <tr><td>2.1</td><td>Оскорбление игрока (Мат в чат)</td><td><span class="mute">mute 30-120m</span></td></tr>
+          <tr><td>2.2</td><td>Оскорбление админа (Мат в сторону админа)</td><td><span class="mute">mute 24h</span> / <span class="ban">ban 1-3d</span></td></tr>
+          <tr><td>2.3</td><td>Флуд / спам (Повтор сообщений)</td><td><span class="mute">mute 15-60m</span></td></tr>
+          <tr><td>2.4</td><td>Реклама (Упоминание сервера)</td><td><span class="ban">ban 7-30d</span></td></tr>
+          <tr><td>3.1</td><td>NonRP (Действия вне роли)</td><td><span class="warn">warn</span> / <span class="ban">ban 1d</span></td></tr>
+          <tr><td>3.2</td><td>Отказ от РП (Игнор отыгровок)</td><td><span class="warn">warn</span> / <span class="kick">kick</span></td></tr>
+          <tr><td>3.3</td><td>Обман админа (Ложный репорт)</td><td><span class="ban">ban 3-7d</span></td></tr>
+          <tr><td>4.1</td><td>NonRP ограбление (Без отыгровки)</td><td><span class="warn">warn</span> / <span class="ban">ban 1d</span></td></tr>
+          <tr><td>4.2</td><td>Убийство заложника (Без причины)</td><td><span class="ban">ban 3-7d</span></td></tr>
+          <tr><td>4.3</td><td>Массовый ДМ (3+ убийств)</td><td><span class="ban">ban 5-10d</span></td></tr>
+          <tr><td>5.1</td><td>NonRP в госструктуре (Нарушение поведения)</td><td><span class="warn">warn</span> / <span class="ban">ban 1d</span></td></tr>
+          <tr><td>5.2</td><td>Коррупция (Взятки)</td><td><span class="warn">warn</span> / <span class="ban">ban 3-7d</span></td></tr>
+          <tr><td>6.1</td><td>1 варн (Легкое нарушение)</td><td><span class="warn">warn (30d)</span></td></tr>
+          <tr><td>6.2</td><td>2 варна (Повторное)</td><td><span class="mute">mute 24h</span></td></tr>
+          <tr><td>6.3</td><td>3 варна (Третье)</td><td><span class="ban">ban 7d</span></td></tr>
+          <tr><td>7.1</td><td>Злоупотребление (Наказание без причины)</td><td><span class="ban">ban 7d</span></td></tr>
+          <tr><td>7.2</td><td>NonRP админа (Вмешательство в РП)</td><td><span class="warn">warn</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
